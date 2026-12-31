@@ -1,6 +1,2 @@
 pins.digital_write_pin(DigitalPin.P1, 1)
-#At this commit I practiced using resistors on LED's and series vs parallel circuts. (I didnt really need too much code for this just circuit mostly).
-
-#With trying to connect 2 LED's in series, i learnt that the Microbit's 3.3V current supply isnt able to supply plus a resistor on top is not enough current to the voltage requirements for both leds (I also learnt that in series circuits the voltage requirements for them get stacked each time.)
-
-#Connecting 2/3 LEDs in a parallel circuit, with this i got interesting mixed results. i used a red led and a blue LED at first but i noticed that only the red LED would turn on not the blue and when i removed the red the blue turned on so i researched and i came to conclusion that the forward voltage for the blue LED was around 3.1V and because the power was coming from a GPIO pin not the power 3V the pin wasnt able to consistently supply a clean 3.3V due to the load on it and it dropped, not being enough to power the blue LED. After this i switched to the power pin instead of pin 1 and because of its designated job, it ran cleanly and lit every LED with a stable 3.3V at every section. The circuit could also work if you connected an led and resistor to different pins with the same ground as the load on each pin isn't as much
+   
