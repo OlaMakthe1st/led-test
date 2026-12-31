@@ -1,24 +1,5 @@
+At this commit I practiced using resistors on LED's and series vs parallel circuts. (I didnt really need too much code for this just circuit mostly).
 
-> Open this page at [https://olamakthe1st.github.io/led-test/](https://olamakthe1st.github.io/led-test/)
+With trying to connect 2 LED's in series, i learnt that the Microbit's 3.3V current supply isnt able to supply plus a resistor on top is not enough current to the voltage requirements for both leds (I also learnt that in series circuits the voltage requirements for them get stacked each time.)
 
-## Use as Extension
-
-This repository can be added as an **extension** in MakeCode.
-
-* open [https://makecode.microbit.org/](https://makecode.microbit.org/)
-* click on **New Project**
-* click on **Extensions** under the gearwheel menu
-* search for **https://github.com/olamakthe1st/led-test** and import
-
-## Edit this project
-
-To edit this repository in MakeCode.
-
-* open [https://makecode.microbit.org/](https://makecode.microbit.org/)
-* click on **Import** then click on **Import URL**
-* paste **https://github.com/olamakthe1st/led-test** and click import
-
-#### Metadata (used for search, rendering)
-
-* for PXT/microbit
-<script src="https://makecode.com/gh-pages-embed.js"></script><script>makeCodeRender("{{ site.makecode.home_url }}", "{{ site.github.owner_name }}/{{ site.github.repository_name }}");</script>
+Connecting 2/3 LEDs in a parallel circuit, with this i got interesting mixed results. i used a red led and a blue LED at first but i noticed that only the red LED would turn on not the blue and when i removed the red the blue turned on so i researched and i came to conclusion that the forward voltage for the blue LED was around 3.1V and because the power was coming from a GPIO pin not the power 3V the pin wasnt able to consistently supply a clean 3.3V due to the load on it and it dropped, not being enough to power the blue LED. After this i switched to the power pin instead of pin 1 and because of its designated job, it ran cleanly and lit every LED with a stable 3.3V at every section. The circuit could also work if you connected an led and resistor to different pins with the same ground as the load on each pin isn't as much
